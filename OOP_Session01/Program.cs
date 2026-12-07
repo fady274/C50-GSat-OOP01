@@ -39,13 +39,31 @@
              3) any one can get or set the feilds
              */
 
-                 // ===================================
+            // ===================================
             // b) How can private fields and public properties improve this design? 
 
             /*
              we can make a validation to each of theses feilds , we can separate between get and set , 
                 we can change the naming of them because the other developer use the function (get & set) not the feilds itselfs .
              */
+            #endregion
+
+            #region Q03
+
+            DeliveryAddress DA01 = new DeliveryAddress("Cairo", "Salah Salem", 10);
+            DeliveryAddress DA02 = new DeliveryAddress("Geza", "petrol", 7);
+
+            DA01 = DA02;
+            DA01.City = "Sharm";
+            DA01.Street = "Sharm Street";
+            DA01.BuildingNumber = 2;
+
+            Console.WriteLine(DA01.GetFullAddress());
+            Console.WriteLine("================================");
+            Console.WriteLine(DA02.GetFullAddress());
+
+
+
             #endregion
         }
     }
