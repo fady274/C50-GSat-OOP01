@@ -15,7 +15,7 @@
              they are not related to each others .
              */
 
-                      // ===================================
+            // ===================================
             // b)  What happens when a Customer variable is copied into another variable
             // and one variable modifies the object
 
@@ -26,6 +26,26 @@
              they are related to each others .
              */
 
+            #endregion
+
+            #region Q02
+            //  a) Identify at least three problems with this design from an encapsulation perspective. 
+
+            /*
+             making the fields public makes 3 problems :
+
+             1) there is no validation on the Fields .
+             2) if I wanted to change the name of any of these fields that will make a compiler error with any developer who use mu struct.
+             3) any one can get or set the feilds
+             */
+
+                 // ===================================
+            // b) How can private fields and public properties improve this design? 
+
+            /*
+             we can make a validation to each of theses feilds , we can separate between get and set , 
+                we can change the naming of them because the other developer use the function (get & set) not the feilds itselfs .
+             */
             #endregion
         }
     }
