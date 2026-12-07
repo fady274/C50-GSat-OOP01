@@ -50,21 +50,75 @@
 
             #region Q03
 
-            DeliveryAddress DA01 = new DeliveryAddress("Cairo", "Salah Salem", 10);
-            DeliveryAddress DA02 = new DeliveryAddress("Geza", "petrol", 7);
+            //DeliveryAddress DA01 = new DeliveryAddress("Cairo", "Salah Salem", 10);
+            //DeliveryAddress DA02 = new DeliveryAddress("Geza", "petrol", 7);
 
-            DA01 = DA02;
-            DA01.City = "Sharm";
-            DA01.Street = "Sharm Street";
-            DA01.BuildingNumber = 2;
+            //DA01 = DA02;
+            //DA01.City = "Sharm";
+            //DA01.Street = "Sharm Street";
+            //DA01.BuildingNumber = 2;
 
-            Console.WriteLine(DA01.GetFullAddress());
-            Console.WriteLine("================================");
-            Console.WriteLine(DA02.GetFullAddress());
+            //Console.WriteLine(DA01.GetFullAddress());
+            //Console.WriteLine("================================");
+            //Console.WriteLine(DA02.GetFullAddress());
 
 
 
             #endregion
+
+
+            DeliveryCenter DC01 = new DeliveryCenter(10);
+            #region Q => A,B,C,D
+            for (int i = 0; i < 3; ++i)
+            {
+                Console.WriteLine($"Enter Shipmant {i + 1}");
+                if (DC01.AddShipment(InputHandler.GetShipmentFromUser()))
+                    Console.WriteLine("Shipment Add Successfully .");
+                else
+                    Console.WriteLine("No Memory");
+                Console.WriteLine("========================");
+
+            }
+
+            for (int i = 0; i < 3; ++i)
+            {
+                DC01[i].PrintShipment();
+                Console.WriteLine("========================");
+            }
+            #endregion
+
+
+
+            #region Q => E,F,G
+            while (true)
+            {
+                Console.WriteLine("Enter Tracking code to search");
+                   string TrackingCode = Console.ReadLine()!;
+                if (!string.IsNullOrWhiteSpace(TrackingCode))
+                {
+                    Shipment found = DC01[TrackingCode];
+                    if (found.TrackingCode == default)
+                        Console.WriteLine("Shipment not found.");
+                    else
+                        found.PrintShipment();
+                    break;
+                }
+                else
+                    Console.WriteLine("Invalid Value , please try again");
+            }
+
+            #endregion
+            // h => solved in Q3
+
+
         }
+
+
+
+
+
+
     }
+
+    
 }

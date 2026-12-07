@@ -6,11 +6,14 @@ namespace OOP_Session01
 {
     internal struct DeliveryAddress
     {
-        string city;
-        string street;
+        #region Fields
+
+        string city = "UnKnown";
+        string street ="Unknown";
 
         int buildingNumber;
 
+        #endregion
         #region Propraties
 
         public string City
@@ -43,16 +46,21 @@ namespace OOP_Session01
 
         #endregion
 
-        public DeliveryAddress(string city , string street , int buildingNumber)
+        #region Constructors
+        public DeliveryAddress(string city, string street, int buildingNumber)
         {
             City = city;
             Street = street;
             BuildingNumber = buildingNumber;
         }
+        #endregion
 
+        #region Methods
         public string GetFullAddress()
         {
             return $"City : {City}\nStreet : {Street}\nBuilding number : {BuildingNumber}";
         }
+        #endregion
+
     }
 }
